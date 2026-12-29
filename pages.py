@@ -182,8 +182,9 @@ async def show_purchase(callback: CallbackQuery, bot: Bot, callback_data: kb.Pay
             await callback.message.answer_document(document=FSInputFile('Posters/Постеры дофамин.pdf',
                                   filename='Бог есть любовь.pdf'), reply_markup=again)
         elif payment.description == 'Календарь':
-            await bot.send_media_group(chat_id=callback.from_user.id, media=[InputMediaDocument(media=FSInputFile('Календарь бот.pdf', filename='Календарь бот.pdf')),
-                                                              InputMediaDocument(media=FSInputFile('подставка.pdf', filename='Подставка.pdf'))])
+            await bot.send_media_group(chat_id=callback.from_user.id, media=[InputMediaDocument(media=FSInputFile(
+                'calendar.pdf', filename='calendar.pdf')),
+                                                              InputMediaDocument(media=FSInputFile('calendar2.pdf', filename='Подставка.pdf'))])
 
     else:
         await callback.message.answer(text=lexicon['failed'])
