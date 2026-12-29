@@ -185,6 +185,7 @@ async def show_purchase(callback: CallbackQuery, bot: Bot, callback_data: kb.Pay
             await bot.send_media_group(chat_id=callback.from_user.id, media=[InputMediaDocument(media=FSInputFile(
                 'calendar.pdf', filename='calendar.pdf')),
                                                               InputMediaDocument(media=FSInputFile('calendar2.pdf', filename='Подставка.pdf'))])
+            await callback.message.answer(text=lexicon['succeeded'], reply_markup=again)
 
     else:
         await callback.message.answer(text=lexicon['failed'])
