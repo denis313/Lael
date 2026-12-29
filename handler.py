@@ -5,7 +5,7 @@ from aiogram.types import Message, CallbackQuery
 from bot import bot
 from keyboard import Pay
 from pages import show_about, edit_cards, show_christmas, show_start, show_bookmarks, show_easter, show_posters, \
-    show_poster, show_purchase
+    show_poster, show_purchase, show_calendar
 
 router = Router()
 router.message.filter(F.chat.type == 'private')
@@ -44,6 +44,11 @@ async def easter(callback: CallbackQuery):
 @router.callback_query(F.data == 'posters')
 async def posters(callback: CallbackQuery):
     await show_posters(callback)
+
+
+@router.callback_query(F.data == 'calendar')
+async def calendar(callback: CallbackQuery):
+    await show_calendar(callback)
 
 
 @router.callback_query(F.data.in_({"white", "yellow"}))

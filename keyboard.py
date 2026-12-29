@@ -54,6 +54,7 @@ def kb_all():
              InlineKeyboardButton(text='Игра 🧩', callback_data='cards'),
              InlineKeyboardButton(text='Рождество ✨️', callback_data='christmas'),
              InlineKeyboardButton(text='Пасха ✝️', callback_data='easter'),
-             InlineKeyboardButton(text='Постеры 🖼️ ', callback_data='posters')],
+             InlineKeyboardButton(text='Постеры 🖼️ ', callback_data='posters'),
+             InlineKeyboardButton(text='Календарь 🗓', callback_data='calendar')],
            width=1)
     return kb.as_markup()
